@@ -1,0 +1,89 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Datacents contributor",
+        "description": "Enter your Datacents contributor ID.",
+        "data": {
+          "contributor_id": "Contributor ID"
+        }
+      },
+      "snowflake": {
+        "title": "Snowflake configuration",
+        "description": "Enter the credentials for your Datacents Snowflake account.",
+        "data": {
+          "snowflake_account": "Snowflake account",
+          "snowflake_user": "Snowflake user",
+          "snowflake_private_key": "Private key",
+          "snowflake_database": "Database",
+          "snowflake_schema": "Schema",
+          "snowflake_pipe": "Pipe"
+        }
+      },
+      "synology": {
+        "title": "Synology router",
+        "description": "Optional: enter your Synology router details to collect security events.",
+        "data": {
+          "synology_host": "Host",
+          "synology_port": "Port",
+          "synology_username": "Username",
+          "synology_password": "Password",
+          "synology_use_ssl": "Use SSL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect.",
+      "unknown": "Unexpected error."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Datacents options",
+        "data": {
+          "scan_interval": "Scan interval",
+          "batch_size": "Batch size"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_sync": {
+        "name": "Last sync"
+      },
+      "events_uploaded": {
+        "name": "Events uploaded"
+      }
+    }
+  },
+  "services": {
+    "upload_event": {
+      "name": "Upload event",
+      "description": "Manually upload a custom Datacents event.",
+      "fields": {
+        "event_type": {
+          "name": "Event type",
+          "description": "The type of event to upload."
+        },
+        "event_data": {
+          "name": "Event data",
+          "description": "The event fields to upload."
+        }
+      }
+    },
+    "sync_now": {
+      "name": "Sync now",
+      "description": "Immediately run a Datacents data sync."
+    },
+    "pause": {
+      "name": "Pause",
+      "description": "Pause Datacents data collection."
+    },
+    "resume": {
+      "name": "Resume",
+      "description": "Resume Datacents data collection."
+    }
+  }
+}

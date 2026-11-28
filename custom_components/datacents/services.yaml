@@ -1,0 +1,31 @@
+upload_event:
+  name: Upload event
+  description: Manually upload a custom Datacents event.
+  fields:
+    event_type:
+      name: Event type
+      description: The type of event to upload.
+      required: true
+      example: motion_detected
+      selector:
+        text:
+    event_data:
+      name: Event data
+      description: The event fields to upload.
+      required: true
+      example:
+        camera: front_door
+      selector:
+        object:
+
+sync_now:
+  name: Sync now
+  description: Immediately run a Datacents data sync.
+
+pause:
+  name: Pause
+  description: Pause Datacents data collection.
+
+resume:
+  name: Resume
+  description: Resume Datacents data collection.

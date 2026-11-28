@@ -3,8 +3,8 @@
   "name": "Datacents",
   "codeowners": ["@datacents"],
   "config_flow": true,
-  "documentation": "https://github.com/datacents/ha-datacents",
-  "issue_tracker": "https://github.com/datacents/ha-datacents/issues",
+  "documentation": "https://github.com/djstearns/ha-datacents",
+  "issue_tracker": "https://github.com/djstearns/ha-datacents/issues",
   "requirements": [
     "snowflake-connector-python==3.6.0",
     "cryptography==41.0.7",
@@ -13,5 +13,10 @@
   "dependencies": [],
   "version": "0.1.0",
   "iot_class": "cloud_push",
-  "integration_type": "service"
+  "integration_type": "service",
+  "categories": [
+    "diy_makers.web_data_connectors",
+    "energy.meters_monitoring",
+    "security_safety"
+  ]
 }

@@ -45,6 +45,7 @@ The Datacents Home Assistant integration automatically collects anonymized data 
 
 ### Installation
 
+<!-- ha-marketplace:exclude-start -->
 #### Method 1: Home Assistant Marketplace (Recommended)
 
 Install Datacents through the Home Assistant Marketplace.
@@ -59,13 +60,16 @@ Install Datacents through the Home Assistant Marketplace.
 ```bash
 # Clone this repository
 cd /config
-git clone https://github.com/datacents/ha-datacents.git
+git clone https://github.com/djstearns/ha-datacents.git
 
 # Copy integration to custom_components
 cp -r ha-datacents/custom_components/datacents custom_components/
 
 # Restart Home Assistant
 ```
+<!-- ha-marketplace:exclude-end -->
+
+[![Open your Home Assistant instance and start setting up Datacents.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=datacents)
 
 ### Configuration
 
@@ -378,7 +382,7 @@ MIT License - See [LICENSE](LICENSE)
 - 📧 Email: support@datacents.io
 - 💬 Discord: https://discord.gg/datacents
 - 📖 Documentation: https://docs.datacents.io
-- 🐛 Issues: https://github.com/datacents/ha-datacents/issues
+- 🐛 Issues: https://github.com/djstearns/ha-datacents/issues
 
 ## Related Projects
 

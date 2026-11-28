@@ -33,7 +33,8 @@ class DatacentsLastSyncSensor(CoordinatorEntity, SensorEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_last_sync"
-        self._attr_name = "Datacents Last Sync"
+        self._attr_translation_key = "last_sync"
+        self._attr_has_entity_name = True
         self._attr_device_class = "timestamp"
         self._entry = entry
 
@@ -63,7 +64,8 @@ class DatacentsEventsUploadedSensor(CoordinatorEntity, SensorEntity):
         """Initialize the sensor."""
         super().__init__(coordinator)
         self._attr_unique_id = f"{entry.entry_id}_events_uploaded"
-        self._attr_name = "Datacents Events Uploaded"
+        self._attr_translation_key = "events_uploaded"
+        self._attr_has_entity_name = True
         self._attr_state_class = SensorStateClass.TOTAL_INCREASING
         self._attr_native_unit_of_measurement = "events"
         self._entry = entry

@@ -58,6 +58,15 @@ python -m pip install -r requirements_test.txt
 pytest
 ```
 
+## Releases
+
+Update the `version` in
+[manifest.json](custom_components/datacents/manifest.json), commit and push the
+change, then push a matching `vX.Y.Z` tag. The release workflow checks that the
+tag matches the manifest, validates the integration, packages
+`custom_components/datacents`, and publishes a GitHub Release with generated
+release notes.
+
 ## Security
 
 Snowflake settings are stored in Home Assistant's config entry. The private

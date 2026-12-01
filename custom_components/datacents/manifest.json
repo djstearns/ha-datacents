@@ -11,7 +11,7 @@
   "issue_tracker": "https://github.com/djstearns/ha-datacents/issues",
   "requirements": [
     "py-datacents==0.1.5",
-    "python-snowflake-connector"
+    "snowflake-connector-python"
   ],
   "version": "0.1.0"
 }

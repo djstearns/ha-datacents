@@ -1,0 +1,2 @@
+pytest-homeassistant-custom-component
+py-datacents==0.1.5

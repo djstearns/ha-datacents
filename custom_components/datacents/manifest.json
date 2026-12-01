@@ -1,22 +1,17 @@
 {
   "domain": "datacents",
   "name": "Datacents",
+  "categories": ["weather_alerts.forecasts"],
   "codeowners": ["@datacents"],
   "config_flow": true,
+  "dependencies": [],
   "documentation": "https://github.com/djstearns/ha-datacents",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/djstearns/ha-datacents/issues",
   "requirements": [
-    "snowflake-connector-python==3.6.0",
-    "cryptography==41.0.7",
-    "aiohttp==3.9.1"
+    "py-datacents==0.1.5",
+    "python-snowflake-connector"
   ],
-  "dependencies": [],
-  "version": "0.1.0",
-  "iot_class": "cloud_push",
-  "integration_type": "service",
-  "categories": [
-    "diy_makers.web_data_connectors",
-    "energy.meters_monitoring",
-    "security_safety"
-  ]
+  "version": "0.1.0"
 }

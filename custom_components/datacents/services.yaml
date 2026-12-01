@@ -1,31 +1,36 @@
-upload_event:
-  name: Upload event
-  description: Manually upload a custom Datacents event.
+snowflakepublish:
+  name: Publish weather reading
+  description: Publish one weather reading with py-datacents.
   fields:
-    event_type:
-      name: Event type
-      description: The type of event to upload.
+    sensor_id:
+      name: Sensor ID
+      description: Pseudonymous sensor identifier; do not use an entity ID or friendly name.
       required: true
-      example: motion_detected
+      example: weather-sensor-1
       selector:
         text:
-    event_data:
-      name: Event data
-      description: The event fields to upload.
+    measurement_type:
+      name: Measurement type
+      description: Supported weather observation type.
       required: true
-      example:
-        camera: front_door
+      example: temperature
       selector:
-        object:
-
-sync_now:
-  name: Sync now
-  description: Immediately run a Datacents data sync.
-
-pause:
-  name: Pause
-  description: Pause Datacents data collection.
-
-resume:
-  name: Resume
-  description: Resume Datacents data collection.
+        select:
+          options:
+            - temperature
+            - dew_point
+            - humidity
+            - pressure
+            - wind_speed
+            - wind_gust
+            - precipitation
+            - uv_index
+            - visibility
+            - condition
+    value:
+      name: Value
+      description: Numeric for measurements; text for condition.
+      required: true
+      example: 21.4
+      selector:
+        text:

@@ -70,3 +70,5 @@ least-privilege guidance.
 - Issues: https://github.com/djstearns/ha-datacents/issues
 - Weather onboarding guide: [process_weather_events.md](process_weather_events.md)
 - Main Datacents project: https://github.com/djstearns/datacents
+
+v0.1.1 update

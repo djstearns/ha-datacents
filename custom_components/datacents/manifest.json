@@ -1,5 +1,5 @@
 {
-  "domain": "datacentsy",
+  "domain": "datacents",
   "name": "Datacents",
   "categories": ["weather_alerts.forecasts"],
   "codeowners": ["@datacents"],

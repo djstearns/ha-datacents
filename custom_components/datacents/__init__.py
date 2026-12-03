@@ -49,7 +49,9 @@ async def async_setup(hass: HomeAssistant, config: dict) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up the weather publisher from a config entry."""
-    publisher = SnowflakeWeatherPublisher(hass, entry.data)
+    publisher = await hass.async_add_executor_job(
+        SnowflakeWeatherPublisher, hass, entry.data
+    )
     hass.data[DOMAIN][entry.entry_id] = publisher
 
     async def handle_snowflakepublish(call: ServiceCall) -> None:

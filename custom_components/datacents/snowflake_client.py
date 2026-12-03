@@ -3,10 +3,9 @@ from __future__ import annotations
 
 import math
 from datetime import datetime, timezone
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
-from datacents import BatchReceipt, SnowflakeConfig, SnowflakePublisher
 from homeassistant.core import HomeAssistant
 
 from .const import (
@@ -20,6 +19,9 @@ from .const import (
     SNOWFLAKE_DATABASE,
     SNOWFLAKE_WEATHER_SCHEMA,
 )
+
+if TYPE_CHECKING:
+    from datacentslib.snowpipe import BatchReceipt
 
 WEATHER_DATASET = "weather.weather_sensor_readings"
 WEATHER_UNITS = {
@@ -41,6 +43,8 @@ class SnowflakeWeatherPublisher:
 
     def __init__(self, hass: HomeAssistant, config: dict[str, Any]) -> None:
         """Create a publisher from Home Assistant's protected config entry."""
+        from datacentslib import SnowflakeConfig, SnowflakePublisher
+
         self._hass = hass
         warehouse = config[CONF_SNOWFLAKE_WAREHOUSE]
         properties: dict[str, Any] = {

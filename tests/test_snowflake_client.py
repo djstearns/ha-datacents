@@ -1,7 +1,9 @@
 """Tests for weather event creation and Snowflake publishing."""
 from __future__ import annotations
 
+import sys
 from datetime import datetime
+from types import ModuleType
 from unittest.mock import Mock
 from uuid import UUID
 
@@ -38,10 +40,12 @@ def publisher(hass, monkeypatch):
     snowflake_publisher = Mock()
     config_factory = Mock(return_value="snowflake-config")
     publisher_factory = Mock(return_value=snowflake_publisher)
-    monkeypatch.setattr(snowflake_client, "SnowflakeConfig", config_factory)
-    monkeypatch.setattr(
-        snowflake_client, "SnowflakePublisher", publisher_factory
+    datacents_sdk = ModuleType("datacents")
+    datacents_sdk.__dict__.update(
+        SnowflakeConfig=config_factory,
+        SnowflakePublisher=publisher_factory,
     )
+    monkeypatch.setitem(sys.modules, "datacents", datacents_sdk)
 
     client = snowflake_client.SnowflakeWeatherPublisher(hass, config)
 

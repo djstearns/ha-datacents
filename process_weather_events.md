@@ -82,7 +82,8 @@ ID or friendly name. The script supports `temperature`, `dew_point`, `humidity`,
 for a text condition. Numeric readings use canonical units defined in the
 [weather specification](../specs/weather-data-product.md).
 
-The action publishes one event through `SnowflakePublisher` in `py-datacents`.
+The action publishes one event through `SnowflakePublisher` in
+`py-datacentslib`.
 It does not collect readings automatically; the value is supplied when the
 action runs.
 

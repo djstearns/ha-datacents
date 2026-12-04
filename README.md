@@ -1,9 +1,9 @@
 # Datacents Weather Publisher
 
 The Datacents Home Assistant integration provides one action for publishing a
-sample weather reading to Snowflake. It uses [`py-datacents`](https://pypi.org/project/py-datacents/)
-0.1.5 and its `SnowflakePublisher`. It does not collect or publish other
-data products.
+sample weather reading to Snowflake. It uses
+[`py-datacentslib`](https://pypi.org/project/py-datacentslib/) 0.0.2 and its
+`SnowflakePublisher`. It does not collect or publish other data products.
 
 ## Install
 
@@ -47,7 +47,7 @@ data:
 The integration creates the event ID and UTC timestamp and adds the configured
 contributor ID. It sends one event to
 `weather.weather_sensor_readings`; Snowflake validation and publishing are
-handled by `py-datacents`.
+handled by `py-datacentslib`.
 
 ## Tests
 
@@ -56,6 +56,13 @@ Install the test dependencies and run the integration tests:
 ```shell
 python -m pip install -r requirements_test.txt
 pytest
+```
+
+When developing from a Home Assistant Core checkout, install the library in
+Core's active development environment as well:
+
+```shell
+uv pip install py-datacentslib==0.0.2
 ```
 
 ## Releases

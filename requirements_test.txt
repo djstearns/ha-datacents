@@ -1,2 +1,2 @@
 pytest-homeassistant-custom-component
-py-datacents==0.1.5
+py-datacentslib==0.0.2

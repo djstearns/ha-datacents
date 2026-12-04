@@ -40,7 +40,7 @@ def publisher(hass, monkeypatch):
     snowflake_publisher = Mock()
     config_factory = Mock(return_value="snowflake-config")
     publisher_factory = Mock(return_value=snowflake_publisher)
-    datacents_sdk = ModuleType("datacents")
+    datacents_sdk = ModuleType("datacentslib")
     datacents_sdk.__dict__.update(
         SnowflakeConfig=config_factory,
         SnowflakePublisher=publisher_factory,

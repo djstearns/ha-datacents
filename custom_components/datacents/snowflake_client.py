@@ -1,4 +1,4 @@
-"""Weather publishing through the py-datacents Snowflake publisher."""
+"""Weather publishing through the py-datacentslib Snowflake publisher."""
 from __future__ import annotations
 
 import math
@@ -39,7 +39,7 @@ WEATHER_UNITS = {
 
 
 class SnowflakeWeatherPublisher:
-    """Publish one weather reading with the synchronous py-datacents API."""
+    """Publish one weather reading with the synchronous py-datacentslib API."""
 
     def __init__(self, hass: HomeAssistant, config: dict[str, Any]) -> None:
         """Create a publisher from Home Assistant's protected config entry."""

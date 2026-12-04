@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import stat
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import AsyncMock, Mock
 
@@ -27,6 +28,9 @@ async def test_user_flow_generates_and_saves_registered_key(hass, monkeypatch) -
     """The flow exposes a public key and stores its matching private key."""
     fake_publisher = Mock()
     fake_publisher.async_close = AsyncMock()
+    fake_publisher.publish_weather_reading = AsyncMock(
+        return_value=Mock(dataset="weather.weather_sensor_readings")
+    )
     monkeypatch.setattr(
         datacents, "SnowflakeWeatherPublisher", Mock(return_value=fake_publisher)
     )
@@ -86,3 +90,22 @@ async def test_user_flow_generates_and_saves_registered_key(hass, monkeypatch) -
     )
     assert derived_public_der == public_der
     assert CONF_GITHUB_WORKFLOW_COMPLETED not in entry.data
+
+    now = datetime.now(timezone.utc)
+    hass.states.async_set(
+        "sensor.sun_next_dawn",
+        (now - timedelta(seconds=1)).isoformat(),
+    )
+    hass.states.async_set(
+        "sensor.sun_next_dawn",
+        (now + timedelta(days=1)).isoformat(),
+    )
+    await hass.async_block_till_done()
+
+    fake_publisher.publish_weather_reading.assert_awaited_once_with(
+        contributor_id=contributor_id,
+        sensor_id="sun-condition-cycle",
+        measurement_type="condition",
+        value="sunny",
+        time_zone=hass.config.time_zone,
+    )

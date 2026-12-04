@@ -2,16 +2,27 @@
 from __future__ import annotations
 
 import logging
+from datetime import datetime
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import (
+    Event,
+    EventStateChangedData,
+    HomeAssistant,
+    ServiceCall,
+    State,
+)
 from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers.event import async_track_state_change_event
 import voluptuous as vol
+from homeassistant.util import dt as dt_util
 
 from .const import (
     CONF_CONTRIBUTOR_ID,
     DOMAIN,
     SERVICE_SNOWFLAKE_PUBLISH,
+    SUN_CONDITION_SENSOR_ID,
+    SUN_EVENT_CONDITIONS,
 )
 from .snowflake_client import SnowflakeWeatherPublisher
 
@@ -39,6 +50,25 @@ PUBLISH_WEATHER_SCHEMA = vol.Schema(
         vol.Required("value"): vol.Any(str, int, float),
     }
 )
+
+
+def _sun_event_condition(
+    entity_id: str,
+    old_state: State | None,
+    new_state: State | None,
+    now: datetime,
+) -> str | None:
+    """Return a condition when a scheduled Sun event has just passed."""
+    condition = SUN_EVENT_CONDITIONS.get(entity_id)
+    if condition is None or old_state is None or new_state is None:
+        return None
+
+    previous_event = dt_util.parse_datetime(old_state.state)
+    next_event = dt_util.parse_datetime(new_state.state)
+    if previous_event is None or next_event is None:
+        return None
+
+    return condition if previous_event <= now < next_event else None
 
 
 async def async_setup(hass: HomeAssistant, config: dict) -> bool:
@@ -70,6 +100,36 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         SERVICE_SNOWFLAKE_PUBLISH,
         handle_snowflakepublish,
         schema=PUBLISH_WEATHER_SCHEMA,
+    )
+
+    async def handle_sun_state_change(
+        event: Event[EventStateChangedData],
+    ) -> None:
+        """Publish the configured condition after a Sun event passes."""
+        condition = _sun_event_condition(
+            event.data["entity_id"],
+            event.data["old_state"],
+            event.data["new_state"],
+            dt_util.utcnow(),
+        )
+        if condition is None:
+            return
+
+        await hass.services.async_call(
+            DOMAIN,
+            SERVICE_SNOWFLAKE_PUBLISH,
+            {
+                "sensor_id": SUN_CONDITION_SENSOR_ID,
+                "measurement_type": "condition",
+                "value": condition,
+            },
+            blocking=True,
+        )
+
+    entry.async_on_unload(
+        async_track_state_change_event(
+            hass, list(SUN_EVENT_CONDITIONS), handle_sun_state_change
+        )
     )
     return True
 

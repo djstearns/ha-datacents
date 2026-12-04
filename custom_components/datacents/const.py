@@ -3,6 +3,15 @@
 DOMAIN = "datacents"
 SERVICE_SNOWFLAKE_PUBLISH = "snowflakepublish"
 
+SUN_EVENT_CONDITIONS = {
+    "sensor.sun_next_dawn": "sunny",
+    "sensor.sun_next_rising": "sunny",
+    "sensor.sun_next_noon": "sunny",
+    "sensor.sun_next_dusk": "cloudy",
+    "sensor.sun_next_setting": "cloudy",
+}
+SUN_CONDITION_SENSOR_ID = "sun-condition-cycle"
+
 CONF_CONTRIBUTOR_ID = "contributor_id"
 CONF_GITHUB_WORKFLOW_COMPLETED = "github_workflow_completed"
 CONF_SNOWFLAKE_ACCOUNT = "snowflake_account"

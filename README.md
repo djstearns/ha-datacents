@@ -49,6 +49,14 @@ contributor ID. It sends one event to
 `weather.weather_sensor_readings`; Snowflake validation and publishing are
 handled by `py-datacentslib`.
 
+## Automatic Sun-cycle publishing
+
+When a configured Sun event timestamp passes, the integration calls the same
+publisher using the credentials saved during setup. Dawn, rising, and noon
+publish `sunny`; dusk and setting publish `cloudy`. These are schedule-derived
+labels, not observed weather conditions, and use the pseudonymous sensor ID
+`sun-condition-cycle`.
+
 ## Tests
 
 Install the test dependencies and run the integration tests:

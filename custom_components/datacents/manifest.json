@@ -10,8 +10,8 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/djstearns/ha-datacents/issues",
   "requirements": [
-    "py-datacentslib==0.0.1",
+    "py-datacentslib==0.0.2",
     "snowflake-connector-python"
   ],
-  "version": "0.1.5"
+  "version": "0.1.6"
 }

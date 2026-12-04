@@ -1,6 +1,6 @@
 snowflakepublish:
   name: Publish weather reading
-  description: Publish one weather reading with py-datacents.
+  description: Publish one weather reading with py-datacentslib.
   fields:
     sensor_id:
       name: Sensor ID
